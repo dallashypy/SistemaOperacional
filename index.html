@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Guia interativo de comandos do Prompt de Comando do Windows.">
+  <title>Terminal - Sistema Operacional</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header class="cabecalho" id="inicio">
+    <div class="container cabecalho-linha">
+      <div class="identidade">
+        <div class="logo">&gt;_</div>
+        <div>
+          <h1>Terminal - Sistema Operacional</h1>
+          <p>Windows 10 e 11 • Guia Interativo</p>
+        </div>
+      </div>
+      <nav aria-label="Navegação principal" id="menu-principal">
+        <a href="#como-usar" class="link-nav">Como usar</a>
+        <a href="#lista" class="link-nav nav-destaque">Comandos</a>
+        <a href="#disciplina" class="link-nav">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="abertura" id="inicio-conteudo">
+      <div class="revelar-esquerda">
+        <span class="marcador">PROMPT DE COMANDO / WINDOWS 10 E 11</span>
+        <h2>Domine o terminal e mantenha seu PC no controle.</h2>
+        <p>Explore comandos essenciais do Prompt de Comando do Windows (CMD). Aprenda a diagnosticar, otimizar e gerenciar seu sistema com explicações claras e passo a passo profissional.</p>
+        <div class="botoes-acao">
+          <button class="botao primario btn-scroll" data-target="#lista">Explorar Comandos</button>
+          <button class="botao secundario btn-scroll" data-target="#como-usar">Como usar</button>
+        </div>
+      </div>
+      
+      <div class="mini-terminal revelar-direita" id="terminal-container">
+        <div class="mini-barra">
+          <span class="dot vermelho"></span>
+          <span class="dot amarelo"></span>
+          <span class="dot verde"></span>
+          <span class="titulo-barra">Administrador: Prompt de Comando</span>
+        </div>
+        <div class="mini-conteudo">
+          <p class="texto-dim">Microsoft Windows [Versão 10.0.22631.3155]</p>
+          <p class="texto-dim">(c) Microsoft Corporation. Todos os direitos reservados.</p>
+          <br>
+          <p class="comando-azul">C:\Users\Aluno&gt; <span id="efeito-digitacao"></span><span class="cursor-blink">_</span></p>
+          <div id="resultado-terminal" class="resultado-oculto">
+            <p>Planos de energia existentes:</p>
+            <p>* Equilibrado</p>
+            <p>&nbsp;&nbsp;Alto desempenho</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="aviso revelar">
+      <div class="icone-aviso">!</div>
+      <div>
+        <strong>Aviso Importante:</strong> Este site é um guia visual e não executa comandos. Para aplicar qualquer alteração, utilize o CMD real do Windows como administrador. Modificações no sistema podem afetar o consumo de energia e o desempenho.
+      </div>
+    </section>
+
+    <section class="passos-gerais" id="como-usar">
+      <h2 class="revelar">Como operar o sistema</h2>
+      <div class="passos-grade">
+        <div class="revelar-card" style="--delay: 0.1s">
+          <div class="icone-passo">01</div>
+          <b>Escolha</b>
+          <p>Navegue pelas categorias e encontre o comando ideal.</p>
+        </div>
+        <div class="revelar-card" style="--delay: 0.2s">
+          <div class="icone-passo">02</div>
+          <b>Analise</b>
+          <p>Expanda o card e leia atentamente aos avisos e cuidados.</p>
+        </div>
+        <div class="revelar-card" style="--delay: 0.3s">
+          <div class="icone-passo">03</div>
+          <b>Copie</b>
+          <p>Use o botão "Copiar" para salvar o comando na área de transferência.</p>
+        </div>
+        <div class="revelar-card" style="--delay: 0.4s">
+          <div class="icone-passo">04</div>
+          <b>Execute</b>
+          <p>Abra o CMD, cole com Ctrl+V e pressione Enter.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalogo" id="lista">
+      <div class="cabecalho-catalogo revelar">
+        <h2>Base de Comandos</h2>
+        <p>Selecione uma categoria para filtrar a base de dados.</p>
+        <div class="filtro" role="group">
+          <button class="btn-filtro ativo" data-target="todos">Todos</button>
+          <button class="btn-filtro" data-target="energia">Energia</button>
+          <button class="btn-filtro" data-target="sistema">Windows</button>
+          <button class="btn-filtro" data-target="disco">Disco</button>
+          <button class="btn-filtro" data-target="rede">Rede</button>
+          <button class="btn-filtro" data-target="processos">Processos</button>
+        </div>
+      </div>
+
+      <div class="cards" id="grid-cards">
+        <article class="card energia revelar-card" data-tilt>
+          <div class="card-topo"><span class="selo">Energia</span><span class="tipo">Modificação</span></div>
+          <h3>Ativar Alto Desempenho</h3>
+          <p>Altera o plano de energia para priorizar a performance do hardware, consumindo mais eletricidade.</p>
+          <div class="wrapper-codigo">
+            <div class="linha-codigo"><span>C:\Windows\System32&gt;</span><code>powercfg /setactive SCHEME_MIN</code></div>
+            <button class="btn-copiar" aria-label="Copiar comando">Copiar</button>
+          </div>
+          <details>
+            <summary>Ver o passo a passo</summary>
+            <div class="detalhes">
+              <h4>O que ele faz?</h4>
+              <p>Imagine que o seu computador tem um "modo econômico" e um "modo turbo". Esse comando liga o modo turbo, fazendo o PC usar toda a força possível do processador. Ideal se você está na tomada e quer o máximo de velocidade, mas a conta de luz (ou a bateria) pode sentir a diferença.</p>
+              <h4>Como usar no dia a dia</h4>
+              <ol>
+                <li>Abra o CMD como <strong>Administrador</strong>.</li>
+                <li>Copie o comando acima.</li>
+                <li>Cole no CMD e aperte <kbd>Enter</kbd>.</li>
+              </ol>
+              <h4>Cuidados</h4><p>O notebook pode esquentar mais e a ventoinha pode fazer mais barulho.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card energia revelar-card" data-tilt>
+          <div class="card-topo"><span class="selo">Energia</span><span class="tipo">Criação</span></div>
+          <h3>Criar Desempenho Máximo</h3>
+          <p>Gera um novo plano de energia oculto no Windows focado em máximo desempenho.</p>
+          <div class="wrapper-codigo">
+            <div class="linha-codigo"><span>C:\Windows\System32&gt;</span><code>powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61</code></div>
+            <button class="btn-copiar" aria-label="Copiar comando">Copiar</button>
+          </div>
+          <details>
+            <summary>Ver o passo a passo</summary>
+            <div class="detalhes">
+              <h4>O que ele faz?</h4>
+              <p>O Windows esconde um modo ultra secreto de força máxima. Esse comando "desbloqueia" e cria uma opção extra nas configurações de energia do seu PC. É como ganhar uma nova marcha no carro para correr mais.</p>
+              <h4>Como usar</h4>
+              <p>Após rodar o comando, o CMD vai mostrar um código. Você deve procurar esse código nas opções de energia do Windows para ativá-lo.</p>
+              <h4>Cuidados</h4><p>Pode não funcionar em computadores mais simples ou antigos.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card energia revelar-card" data-tilt>
+          <div class="card-topo"><span class="selo">Energia</span><span class="tipo">Consulta</span></div>
+          <h3>Listar Planos de Energia</h3>
+          <p>Exibe todos os planos de energia disponíveis e indica qual está ativo no momento.</p>
+          <div class="wrapper-codigo">
+            <div class="linha-codigo"><span>C:\Windows\System32&gt;</span><code>powercfg /list</code></div>
+            <button class="btn-copiar" aria-label="Copiar comando">Copiar</button>
+          </div>
+          <details>
+            <summary>Ver o passo a passo</summary>
+            <div class="detalhes">
+              <h4>O que ele faz?</h4>
+              <p>Mostra uma lista simples com os "modos de uso" que o Windows tem. Ele diz qual está ativo (geralmente marcado com um asterisco) e quais são as outras opções disponíveis. Serve só para você dar uma olhada, sem mudar nada.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card sistema revelar-card" data-tilt>
+          <div class="card-topo"><span class="selo">Windows</span><span class="tipo">Verificação</span></div>
+          <h3>Verificar Integridade (DISM)</h3>
+          <p>Escaneia os arquivos de imagem do Windows em busca de corrupção.</p>
+          <div class="wrapper-codigo">
+            <div class="linha-codigo"><span>C:\Windows\System32&gt;</span><code>DISM /Online /Cleanup-Image /ScanHealth</code></div>
+            <button class="btn-copiar" aria-label="Copiar comando">Copiar</button>
+          </div>
+          <details>
+            <summary>Ver o passo a passo</summary>
+            <div class="detalhes">
+              <h4>O que ele faz?</h4>
+              <p>É como fazer um "check-up" no motor do Windows. Ele passa um scanner para ver se as peças mais importantes do sistema estão danificadas ou quebradas. Ele apenas avisa se algo está errado, sem consertar.</p>
+              <h4>Cuidados</h4><p>Requer Administrador. Pode demorar alguns minutos.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card sistema revelar-card" data-tilt>
+          <div class="card-topo"><span class="selo">Windows</span><span class="tipo">Reparo</span></div>
+          <h3>Reparar Arquivos (SFC)</h3>
+          <p>Substitui arquivos de sistema corrompidos por versões em cache corretas.</p>
+          <div class="wrapper-codigo">
+            <div class="linha-codigo"><span>C:\Windows\System32&gt;</span><code>sfc /scannow</code></div>
+            <button class="btn-copiar" aria-label="Copiar comando">Copiar</button>
+          </div>
+          <details>
+            <summary>Ver o passo a passo</summary>
+            <div class="detalhes">
+              <h4>O que ele faz?</h4>
+              <p>Se o check-up (DISM) avisou que tem coisa quebrada, este comando é o mecânico. Ele procura os arquivos do Windows que estão com defeito e baixa versões novinhas em folha para colocar no lugar, consertando o sistema.</p>
+              <h4>Cuidados</h4><p>Não mexa no computador enquanto a barrinha não chegar a 100%.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card sistema revelar-card" data-tilt>
+          <div class="card-topo"><span class="selo">Windows</span><span class="tipo">Reparo</span></div>
+          <h3>Restaurar Imagem (DISM)</h3>
+          <p>Baixa e substitui os arquivos de imagem do Windows corrompidos.</p>
+          <div class="wrapper-codigo">
+            <div class="linha-codigo"><span>C:\Windows\System32&gt;</span><code>DISM /Online /Cleanup-Image /RestoreHealth</code></div>
+            <button class="btn-copiar" aria-label="Copiar comando">Copiar</button>
+          </div>
+          <details>
+            <summary>Ver o passo a passo</summary>
+            <div class="detalhes">
+              <h4>O que ele faz?</h4>
+              <p>Quando o "mecânico" (SFC) não consegue consertar porque a peça está muito danificada, este comando entra em ação. Ele usa a internet para baixar peças originais e intactas direto dos servidores da Microsoft para restaurar o Windows.</p>
+              <h4>Cuidados</h4><p>Precisa de internet e pode demorar bastante.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card disco revelar-card" data-tilt>
+          <div class="card-topo"><span class="selo">Disco</span><span class="tipo">Limpeza</span></div>
+          <h3>Limpeza de Disco</h3>
+          <p>Abre a interface gráfica nativa do Windows para remover arquivos temporários.</p>
+          <div class="wrapper-codigo">
+            <div class="linha-codigo"><span>C:\Windows\System32&gt;</span><code>cleanmgr</code></div>
+            <button class="btn-copiar" aria-label="Copiar comando">Copiar</button>
+          </div>
+          <details>
+            <summary>Ver o passo a passo</summary>
+            <div class="detalhes">
+              <h4>O que ele faz?</h4>
+              <p>Abre uma janelinha muito conhecida do Windows que serve para "varrer a casa". Ele mostra um monte de arquivos inúteis (como lixeira, arquivos temporários e downloads antigos) que você pode marcar e apagar para liberar espaço no HD.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card disco revelar-card" data-tilt>
+          <div class="card-topo"><span class="selo">Disco</span><span class="tipo">Análise</span></div>
+          <h3>Analisar Disco C:</h3>
+          <p>Verifica a fragmentação do disco e recomenda se precisa de otimização.</p>
+          <div class="wrapper-codigo">
+            <div class="linha-codigo"><span>C:\Windows\System32&gt;</span><code>defrag C: /A /V</code></div>
+            <button class="btn-copiar" aria-label="Copiar comando">Copiar</button>
+          </div>
+          <details>
+            <summary>Ver o passo a passo</summary>
+            <div class="detalhes">
+              <h4>O que ele faz?</h4>
+              <p>Imagine uma gaveta de meias toda bagunçada. Esse comando só analisa se as suas "gavetas" (arquivos) estão bagunçadas no disco. Ele não organiza, apenas dá o diagnóstico dizendo se está tudo no lugar ou se precisa de uma arrumação.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card disco revelar-card" data-tilt>
+          <div class="card-topo"><span class="selo">Disco</span><span class="tipo">Otimização</span></div>
+          <h3>Otimizar Disco C:</h3>
+          <p>Executa a desfragmentação (HDD) ou TRIM (SSD) de forma automática.</p>
+          <div class="wrapper-codigo">
+            <div class="linha-codigo"><span>C:\Windows\System32&gt;</span><code>defrag C: /O /U /V</code></div>
+            <button class="btn-copiar" aria-label="Copiar comando">Copiar</button>
+          </div>
+          <details>
+            <summary>Ver o passo a passo</summary>
+            <div class="detalhes">
+              <h4>O que ele faz?</h4>
+              <p>Agora sim a arrumação! Ele organiza os arquivos no disco para que o Windows consiga encontrá-los mais rápido, deixando o computador um pouco mais ágil. O Windows já sabe se o seu disco é antigo ou novo e escolhe o melhor método.</p>
+              <h4>Cuidados</h4><p>Não desligue o PC no meio da arrumação.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card disco revelar-card" data-tilt>
+          <div class="card-topo"><span class="selo">Disco</span><span class="tipo">Verificação</span></div>
+          <h3>Verificar Erros (CHKDSK)</h3>
+          <p>Escaneia o disco C: em busca de setores defeituosos sem reiniciar o PC.</p>
+          <div class="wrapper-codigo">
+            <div class="linha-codigo"><span>C:\Windows\System32&gt;</span><code>chkdsk C: /scan</code></div>
+            <button class="btn-copiar" aria-label="Copiar comando">Copiar</button>
+          </div>
+          <details>
+            <summary>Ver o passo a passo</summary>
+            <div class="detalhes">
+              <h4>O que ele faz?</h4>
+              <p>Faz um exame de raio-x no seu disco rígido. Ele vai passar por cada cantinho verificando se há algum "arranhão" ou bloco de arquivos corrompido. É ótimo para saber se o seu HD ou SSD está em perigo.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card rede revelar-card" data-tilt>
+          <div class="card-topo"><span class="selo">Rede</span><span class="tipo">Limpeza</span></div>
+          <h3>Limpar Cache DNS</h3>
+          <p>Remove os endereços IP salvos temporariamente que podem estar desatualizados.</p>
+          <div class="wrapper-codigo">
+            <div class="linha-codigo"><span>C:\Windows\System32&gt;</span><code>ipconfig /flushdns</code></div>
+            <button class="btn-copiar" aria-label="Copiar comando">Copiar</button>
+          </div>
+          <details>
+            <summary>Ver o passo a passo</summary>
+            <div class="detalhes">
+              <h4>O que ele faz?</h4>
+              <p>O Windows guarda o "endereço" dos sites que você acessa para abrir mais rápido no futuro. Às vezes, esse endereço muda e o Windows fica te levando para o lugar errado. Esse comando limpa a lista e obriga ele a procurar os endereços de novo.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card rede revelar-card" data-tilt>
+          <div class="card-topo"><span class="selo">Rede</span><span class="tipo">Diagnóstico</span></div>
+          <h3>Detalhes da Rede</h3>
+          <p>Mostra IP, Máscara, Gateway e servidores DNS de todas as interfaces ativas.</p>
+          <div class="wrapper-codigo">
+            <div class="linha-codigo"><span>C:\Windows\System32&gt;</span><code>ipconfig /all</code></div>
+            <button class="btn-copiar" aria-label="Copiar comando">Copiar</button>
+          </div>
+          <details>
+            <summary>Ver o passo a passo</summary>
+            <div class="detalhes">
+              <h4>O que ele faz?</h4>
+              <p>Funciona como um "RG" da sua internet. Ele vai cuspir na tela um monte de dados, como o número de IP do seu computador, qual roteador você está conectado e o endereço dos servidores de internet. Excelente quando a net cai e você precisa investigar.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card rede revelar-card" data-tilt>
+          <div class="card-topo"><span class="selo">Rede</span><span class="tipo">Teste</span></div>
+          <h3>Testar Ping</h3>
+          <p>Envia 4 pacotes para o DNS do Cloudflare (1.1.1.1) medindo a latência.</p>
+          <div class="wrapper-codigo">
+            <div class="linha-codigo"><span>C:\Windows\System32&gt;</span><code>ping 1.1.1.1 -n 4</code></div>
+            <button class="btn-copiar" aria-label="Copiar comando">Copiar</button>
+          </div>
+          <details>
+            <summary>Ver o passo a passo</summary>
+            <div class="detalhes">
+              <h4>O que ele faz?</h4>
+              <p>É como bater na porta da internet e ver se alguém responde. Ele envia 4 "cartinhas" para um servidor seguro da Cloudflare e conta quanto tempo elas demoram para voltar. Se demorar muito ou não voltar, sua conexão está ruim.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card processos revelar-card" data-tilt>
+          <div class="card-topo"><span class="selo">Processos</span><span class="tipo">Listagem</span></div>
+          <h3>Listar Processos</h3>
+          <p>Exibe todos os programas em execução e seus respectivos IDs (PID).</p>
+          <div class="wrapper-codigo">
+            <div class="linha-codigo"><span>C:\Windows\System32&gt;</span><code>tasklist</code></div>
+            <button class="btn-copiar" aria-label="Copiar comando">Copiar</button>
+          </div>
+          <details>
+            <summary>Ver o passo a passo</summary>
+            <div class="detalhes">
+              <h4>O que ele faz?</h4>
+              <p>Mostra tudo o que está "rodando" no seu PC agora (até coisas invisíveis). É como ver a lista de funcionários trabalhando em uma fábrica. Cada programa tem um crachá (o número PID) que pode ser usado para fechá-lo, se necessário.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card processos revelar-card" data-tilt>
+          <div class="card-topo"><span class="selo">Processos</span><span class="tipo">Monitoramento</span></div>
+          <h3>Monitor de Recursos</h3>
+          <p>Abre um painel detalhado com uso de CPU, RAM, Disco e Rede em tempo real.</p>
+          <div class="wrapper-codigo">
+            <div class="linha-codigo"><span>C:\Windows\System32&gt;</span><code>resmon</code></div>
+            <button class="btn-copiar" aria-label="Copiar comando">Copiar</button>
+          </div>
+          <details>
+            <summary>Ver o passo a passo</summary>
+            <div class="detalhes">
+              <h4>O que ele faz?</h4>
+              <p>Abre o "painel do carro" do Windows. É uma tela com gráficos que mostra em tempo real o quanto o processador está suando, quanta memória está cheia e como está a internet. Ótimo para descobrir qual programa está deixando o PC lento.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card processos revelar-card" data-tilt>
+          <div class="card-topo"><span class="selo">Processos</span><span class="tipo">Relatório</span></div>
+          <h3>Relatório de Energia</h3>
+          <p>Analisa o consumo de energia por 60 segundos e gera um relatório em HTML.</p>
+          <div class="wrapper-codigo">
+            <div class="linha-codigo"><span>C:\Windows\System32&gt;</span><code>powercfg /energy /duration 60</code></div>
+            <button class="btn-copiar" aria-label="Copiar comando">Copiar</button>
+          </div>
+          <details>
+            <summary>Ver o passo a passo</summary>
+            <div class="detalhes">
+              <h4>O que ele faz?</h4>
+              <p>Faz uma auditoria no consumo de energia do seu notebook durante 1 minuto. No final, ele cria uma página da web mostrando se a bateria está durando pouco por causa de um programa específico ou se está tudo normal.</p>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section id="disciplina" class="disciplina revelar">
+      <h2>Conexão com Sistemas Operacionais</h2>
+      <p>O Windows gerencia processos, energia, rede e armazenamento. O CMD nos permite interagir com esse núcleo usando comandos de texto. Exploramos o <code>tasklist</code> para processos, <code>powercfg</code> para energia, <code>chkdsk</code> para disco e as permissões elevadas do Administrador.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="footer-logo">&gt;_</div>
+      <p>Tiago Marche · Iago Marche · Francisco Rizzardi · Gabriel Clips</p>
+      <small>Sistemas Operacionais — 2026</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
